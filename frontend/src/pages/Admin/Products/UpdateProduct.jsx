@@ -18,7 +18,7 @@ const UpdateProduct = () => {
 
   const navigate = useNavigate();
   const params = useParams();
-
+console.log("params",params)
   //getAll category
   const getAllCategory = async () => {
     try {

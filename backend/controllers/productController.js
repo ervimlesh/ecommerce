@@ -12,24 +12,22 @@ import Razorpay from "razorpay";
 
 dotenv.config();
 
-
-
 const instance = new Razorpay({
   key_id: process.env.RAZORPAY_KEY_ID,
   key_secret: process.env.RAZORPAY_SECRET,
 });
 
 export const createOrderController = async (req, res) => {
-  console.log("hellow body",req.body);
+  console.log("hellow body", req.body);
   try {
     const options = {
       amount: req.body.amount * 100, // in paise
       currency: "INR",
       receipt: `order_rcptid_${Math.random() * 1000}`,
     };
-    console.log("option",options)
+    console.log("option", options);
     const order = await instance.orders.create(options);
-    console.log("orders",order);
+    console.log("orders", order);
     res.status(200).json({ success: true, order });
   } catch (error) {
     console.log(error);
@@ -66,21 +64,21 @@ export const razorpayOrderController = async (req, res) => {
   }
 };
 
-
-
-
 export const createProductController = async (req, res) => {
   try {
     const {
       name,
       price,
+      sizes,
+      colors,
       description,
       category,
       visibility,
       quantity,
+      offer,
       createdBy,
     } = req.body;
-
+    console.log("hlw", req.body);
     let productPictures = [];
     const { mainImage, productPicture } = req.files;
 
@@ -97,11 +95,33 @@ export const createProductController = async (req, res) => {
       });
     }
 
+     // ✅ ensure sizes & colors are arrays
+    let sizesArray = [];
+    if (sizes) {
+      if (Array.isArray(sizes)) {
+        sizesArray = sizes;
+      } else {
+        sizesArray = [sizes];
+      }
+    }
+
+    let colorsArray = [];
+    if (colors) {
+      if (Array.isArray(colors)) {
+        colorsArray = colors;
+      } else {
+        colorsArray = [colors];
+      }
+    }
+
     const product = new productModel({
       name: name,
       slug: slugify(name),
       price,
+      sizes: sizesArray,
+      colors: colorsArray,
       quantity,
+      offer,
       description,
       mainImages,
       productPictures,
@@ -132,13 +152,13 @@ export const createProductController = async (req, res) => {
 export const getProductController = async (req, res) => {
   try {
     const page = parseInt(req.query.page) || 1;
-    const perPage =2;
+    const perPage = 2;
     const totalPosts = await productModel.countDocuments();
-    console.log("totalPost",totalPosts);
+    console.log("totalPost", totalPosts);
     console.log("hello");
 
     const totalPages = Math.ceil(totalPosts / perPage);
-    console.log("totalPage",totalPages);
+    console.log("totalPage", totalPages);
 
     if (page > totalPages) {
       return res.status(404).json({ message: "page not found" });
@@ -199,8 +219,6 @@ export const getSingleProductController = async (req, res) => {
     const product = await productModel
       .findOne({ slug: req.params.slug })
       .populate("category");
-
-
 
     res.status(200).send({
       success: true,
@@ -399,7 +417,7 @@ export const realtedProductController = async (req, res) => {
 //productCategoryController
 export const productCategoryController = async (req, res) => {
   try {
-    const category = await  categoryModal.findOne({ slug: req.params.slug });
+    const category = await categoryModal.findOne({ slug: req.params.slug });
     const products = await productModel.find({ category }).populate("category");
 
     res.status(200).send({
@@ -520,8 +538,8 @@ export const createProductReviewController = async (req, res) => {
   try {
     const { rating, comment, id } = req.body;
     console.log(req.body);
-    
-    const user = await  userModel.findById(req.user._id);
+
+    const user = await userModel.findById(req.user._id);
 
     const review = {
       user: req.user._id,
@@ -529,7 +547,7 @@ export const createProductReviewController = async (req, res) => {
       rating: Number(rating),
       comment,
     };
-   
+
     const product = await productModel.findById(id);
 
     const isReviewed = product.reviews.find(
@@ -583,7 +601,6 @@ export const getProductReviewsController = async (req, res) => {
       success: true,
       reviews: product.reviews,
     });
-
   } catch (error) {
     console.log(error);
     res.status(500).send({
@@ -596,14 +613,13 @@ export const getProductReviewsController = async (req, res) => {
 
 // deleteReviewController
 
-export const deleteReviewController = async(req, res)=>{
-  try{
+export const deleteReviewController = async (req, res) => {
+  try {
     console.log("hello");
     console.log(req.query);
 
     const product = await productModel.findById(req.query.productId);
 
-    
     if (!product) {
       return res.send({ product: "Product not found" });
     }
@@ -614,49 +630,44 @@ export const deleteReviewController = async(req, res)=>{
 
     let avg = 0;
 
-  reviews.forEach((rev) => {
-    avg += rev.rating;
-  });
+    reviews.forEach((rev) => {
+      avg += rev.rating;
+    });
 
-  let ratings = 0;
+    let ratings = 0;
 
-  if (reviews.length === 0) {
-    ratings = 0;
-  } else {
-    ratings = avg / reviews.length;
-  }
-
-  const numOfReviews = reviews.length;
-
-  await productModel.findByIdAndUpdate(
-    req.query.productId,
-    {
-      reviews,
-      ratings,
-      numOfReviews,
-    },
-    {
-      new: true,
+    if (reviews.length === 0) {
+      ratings = 0;
+    } else {
+      ratings = avg / reviews.length;
     }
-  );
-  res.status(200).send({
-    success: true,
-    message:"User's reviews deleted successfully"
 
-  });
+    const numOfReviews = reviews.length;
 
-  }catch(error){
+    await productModel.findByIdAndUpdate(
+      req.query.productId,
+      {
+        reviews,
+        ratings,
+        numOfReviews,
+      },
+      {
+        new: true,
+      }
+    );
+    res.status(200).send({
+      success: true,
+      message: "User's reviews deleted successfully",
+    });
+  } catch (error) {
     console.log(error);
     res.status(500).send({
-
-      success:false,
-      message:"error in deleting products",
-      error
-    })
-
+      success: false,
+      message: "error in deleting products",
+      error,
+    });
   }
-  
-}
+};
 
 // newly added controller
 
@@ -664,11 +675,12 @@ export const getProductsByCategoryIdController = async (req, res) => {
   try {
     const { cid } = req.query; // category id from query string
     console.log("query", req.query);
-    console.log("params", req.params)
-    
+    console.log("params", req.params);
 
     if (!cid) {
-      return res.status(400).json({ success: false, message: "Category ID (cid) is required" });
+      return res
+        .status(400)
+        .json({ success: false, message: "Category ID (cid) is required" });
     }
 
     const products = await productModel
@@ -676,7 +688,7 @@ export const getProductsByCategoryIdController = async (req, res) => {
       .populate("category")
       .populate("createdBy", "userName email"); // optional
 
-      console.log("products", products);
+    console.log("products", products);
     return res.status(200).json({
       success: true,
       total: products.length,

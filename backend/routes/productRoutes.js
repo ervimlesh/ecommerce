@@ -47,6 +47,7 @@ const storage = multer.diskStorage({
 
 const upload = multer({ storage });
 
+
 router.post(
   "/create-product",
   requireSignIn,
@@ -54,6 +55,7 @@ router.post(
   upload.fields([{ name: "mainImage",maxCount: 1 }, { name: "productPicture" }]),
   createProductController
 );
+
 
 // get product for Admin
 router.get("/get-product", getProductController);
@@ -84,7 +86,7 @@ router.get("/product-count", productCountController);
 //product per page
 router.get("/product-list/:page", productListController);
 
-//filter product
+//filter productpost
 router.post("/product-filters", productFiltersController);
 //allFilter
 // router.get("/all-filters", allFilterController);

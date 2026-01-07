@@ -8,6 +8,8 @@ import dotenv from "dotenv"
 import connectDb from "./config/connectDb.js";
 import categoryRoute from "./routes/categoryRoute.js";
 import productRoutes from "./routes/productRoutes.js";
+
+import bannerRoutes from "./routes/bannerRoutes.js";
 export const app = express();
 
 
@@ -24,6 +26,7 @@ app.use(bodyParser.urlencoded({ extended: false }));
 app.use("/api/v1/auth", authRoutes);
 app.use("/api/v1/category", categoryRoute);
 app.use("/api/v1/product", productRoutes);
+app.use("/api/v1/banner", bannerRoutes);
 
 app.use("/api/v1/otp", (req, res) => {
   res.send("welcome");

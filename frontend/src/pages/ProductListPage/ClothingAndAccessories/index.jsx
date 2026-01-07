@@ -283,7 +283,7 @@ const ClothingAndAccessories = () => {
       {/* Product Section */}
       <div className="filter1 p-3">
         {/* Filter button visible only on mobile */}
-        <div className="d-md-none mb-3">
+        <div className="d mb-3">
           <button
             className="filter-toggle-btn"
             onClick={() => setIsFilterVisible(!isFilterVisible)}

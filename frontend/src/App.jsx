@@ -2,9 +2,12 @@ import "./App.css";
 import "../public/style.css";
 import "./assets/mainStyle.css";
 import "./assets/admin.css";
+
 import "./assets/mobail.css";
+import "./assets/port.css";
 import "./assets/shipping.css";
 import Home from "./pages/Home";
+import PortFollio from "./pages/portFollio";
 import { Routes, Route } from "react-router-dom";
 import "slick-carousel/slick/slick.css";
 import "slick-carousel/slick/slick-theme.css";
@@ -25,24 +28,31 @@ import ProductDetails from "./pages/ProductDetails";
 import CartPage from "./pages/CartPage";
 import Shipping from "./pages/Shipping";
 import Search from "./pages/Search";
+import Infomasion from "./pages/infomasion";
 import AdminOrder from "./pages/Admin/Orders/AdminOrder";
 import ProductReviews from "./pages/Admin/ProductReviews";
 import UserOrder from "./pages/User/UserOrder";
 import UserProfile from "./pages/User/UserProfile";
 import ForgotPassword from "./pages/Auth/ForgotPassword";
 import AdminInvoicePreview from "./pages/Admin/Orders/AdminInvoicePreview";
+import CreateBanner from "./pages/Admin/Banner/createBanner";
+import UpdateBanner from "./pages/Admin/Banner/UpdateBanner";
 
 function App() {
   return (
     <>
       <Toaster />
       <Routes>
+      <Route path="/portFollio" element={<PortFollio />} />
+
         <Route path="/" element={<Home />} />
         <Route path="/:slug" element={<ProductListPage />} />
         <Route path="/product/:slug" element={<ProductDetails />} />
         <Route path="/cart" element={<CartPage />} />
         <Route path="/shipping" element={<Shipping />} />
         <Route path="/search" element={<Search />} />
+ <Route path="/infomasion" element={<Infomasion />} />
+
 
         {/* SuperAdmin Routes */}
         <Route path="/dashboard" element={<SuperAdminRoute />}>
@@ -53,9 +63,14 @@ function App() {
         <Route path="/dashboard" element={<AdminRoute />}>
           <Route path="admin" element={<AdminDashboard />} />
           <Route path="admin/create-product" element={<Products />} />
+          <Route path="admin/create-banner" element={<CreateBanner />} />
           <Route
-            path="admin/update-product/:slug"
+            path="admin/update-product/:id"
             element={<UpdateProduct />}
+          />
+          <Route
+            path="admin/update-banner/:id"
+            element={<UpdateBanner/>}
           />
           <Route path="admin/create-category" element={<Category />} />
           <Route path="admin/orders" element={<AdminOrder />} />

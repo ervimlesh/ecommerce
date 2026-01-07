@@ -20,6 +20,8 @@ const AdminSidebar = () => {
       <div className={`admin-sidebar ${!isSidebarVisible ? "hidden" : ""}`}>
         <h5>Admin Panel</h5>
         <NavLink to="/dashboard/admin/create-product">Add Product</NavLink>
+     <NavLink to="/dashboard/admin/create-banner" >Add Banner</NavLink>
+      <NavLink to="/dashboard/admin/Create-banner" >Create Banner</NavLink>
         <NavLink to="#">Show Products</NavLink>
         <NavLink to="/dashboard/admin/create-category">Add Category</NavLink>
         <NavLink to="#">Show Categories</NavLink>

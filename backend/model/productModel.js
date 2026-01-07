@@ -14,6 +14,23 @@ const productSchema = new mongoose.Schema(
     price: {
       type: Number,
     },
+     // ✅ Multiple sizes
+    sizes: [
+      {
+        type: String,
+        trim: true,
+      },
+    ],
+        // ✅ Multiple colors
+    colors: [
+      {
+        type: String,
+        trim: true,
+      },
+    ],
+      description: {
+      type: String,
+    },
     brand: {
       type: String,
     },
@@ -23,16 +40,18 @@ const productSchema = new mongoose.Schema(
     quantity: {
       type: Number,
     },
-    description: {
-      type: String,
-
-      trim: true,
+      quantity: {
+      type: Number,
     },
-    offer: { type: Number },
+ 
+    offer: { type: String},
     mainImages: [{ img: { type: String } }],
 
     productPictures: [{ img: { type: String } }],
 
+   
+  
+   
     ratings: {
       type: Number,
       default: 0,

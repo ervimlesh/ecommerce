@@ -9,7 +9,7 @@ export default function Pagination({ pageNo, setPageNo, totalPosts }) {
   if (pageNo === 1 && totalPosts >= 3) {
     end = 3;
   } else if (pageNo === totalPosts && totalPosts >= 3) {
-    start = totalPosts - 2;
+    start = totalPosts - 2; 
   }
 
   const paginationArr = [];
@@ -30,7 +30,7 @@ export default function Pagination({ pageNo, setPageNo, totalPosts }) {
   };
 
   return (
-    <div className="d-flex justify-content-center">
+    <div className="d-flex justify-ycontent-center">
       <ul className="pagination">
         {/* Prev Button */}
         {pageNo > 1 && (

@@ -43,6 +43,7 @@ const ProductDetails = () => {
       const { data } = await axios.get(
         `/api/v1/product/get-product/${params.slug}`
       );
+      console.log(data);
       setSingleProduct(data?.product);
       setId(data?.product._id);
       getSimilarProduct(data?.product._id, data?.product.category._id);
@@ -227,6 +228,7 @@ const ProductDetails = () => {
 
               <div className="proten">
                 <h5> ₹{product?.price}</h5>{" "}
+               
                 <p>
                   {" "}
                   ₹19,999{" "}
@@ -246,6 +248,25 @@ const ProductDetails = () => {
                   </b>
                 </p>
               </div>
+               <p >
+                  size{" "}
+                  {product?.sizes.map((p) => (
+                    <>
+                      {" "}
+                      <span className="text-success" >{p}</span>{" "}
+                    </>
+                  ))}{" "}
+                </p>
+               <p >
+                  colors{" "}
+                  {product?.colors.map((p) => (
+                    <>
+                      {" "}
+                     <span className="text-success" >{p}</span>{" "}
+                    </>
+                  ))}{" "}
+                </p>  
+
               <p className="protects">
                 + ₹69 Protect Promise Fee{" "}
                 <a href="#" className="View">
@@ -297,7 +318,12 @@ const ProductDetails = () => {
                 </p>
               </div>
               <div className="action-buttons">
-                <button className="buy-btn" onClick={() =>  dispatch(addToCart(product)) &&  navigate("/cart")}>
+                <button
+                  className="buy-btn"
+                  onClick={() =>
+                    dispatch(addToCart(product)) && navigate("/cart")
+                  }
+                >
                   Buy Now
                 </button>
 
@@ -535,21 +561,20 @@ const ProductDetails = () => {
           </div>
 
           {/* Review Section */}
-<div className="reviews-section">
-  <h3 className="text-center mt-5">Reviews</h3>
-  {product?.reviews?.length ? (
-    <div className="row mt-3">
-      {product.reviews.map((review) => (
-        <div className="col-md-6" key={review._id}>
-          <ReviewCard review={review} />
-        </div>
-      ))}
-    </div>
-  ) : (
-    <p className="text-center text-muted">No Reviews Yet</p>
-  )}
-</div>
-
+          <div className="reviews-section">
+            <h3 className="text-center mt-5">Reviews</h3>
+            {product?.reviews?.length ? (
+              <div className="row mt-3">
+                {product.reviews.map((review) => (
+                  <div className="col-md-6" key={review._id}>
+                    <ReviewCard review={review} />
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <p className="text-center text-muted">No Reviews Yet</p>
+            )}
+          </div>
         </div>
 
         {/* Review Modal */}

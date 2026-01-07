@@ -143,7 +143,7 @@ const Home = () => {
           </div>
           {/* start slider */}
           <div className="sl-n">
-            {" "}
+            {" "} <h4>Sports, Healthcare & more</h4>
             <div className="slider-container">
               <Slider {...settings}>
                 <div className="sl-p">
@@ -174,6 +174,7 @@ const Home = () => {
               </Slider>
             </div>
           </div>
+          
           {/*  end slider */}
           {/* ......................hedingi..slider......start................................................. */}
           {/* ........................................................................ */}
@@ -233,7 +234,7 @@ const Home = () => {
                   </a>
                 </div>
               </div>
-              <div>
+              {/* <div>
                 <img src="../public/slider/food6.webp" alt="ij" />
                 <div className=" Cereal">
                   <a>breakest Cereal</a>
@@ -242,7 +243,7 @@ const Home = () => {
                     <h6>Upto 75% off</h6>
                   </a>
                 </div>
-              </div>
+              </div> */}
             </div>
           </div>
           {/* ................................hedingi..slider......end........................................... */}
@@ -276,6 +277,106 @@ const Home = () => {
                 <div className="sl-p">
                   <img src="../public/slider/slid5.webp" alt="" />
                 
+                </div>
+              </Slider>
+            </div>
+          </div>
+            <div className=" healthcare">
+            <div className="sports">
+              <h4>Sports, Healthcare & more</h4>
+            </div>
+            <div className="food">
+              {" "}
+              <div>
+                <img src="../public/slider/food1.webp" alt="ij" />
+                <div className=" Cereal">
+                  <a>breakest Cereal</a>
+                  <a>
+                    {" "}
+                    <h6>Upto 75% off</h6>
+                  </a>
+                </div>
+              </div>
+              <div>
+                <img src="../public/slider/food2.webp" alt="ij" />
+                <div className=" Cereal">
+                  <a>breakest Cereal</a>
+                  <a>
+                    {" "}
+                    <h6>Upto 75% off</h6>
+                  </a>
+                </div>
+              </div>
+              <div>
+                <img src="../public/slider/food3.webp" alt="ij" />
+                <div className=" Cereal">
+                  <a>breakest Cereal</a>
+                  <a>
+                    {" "}
+                    <h6>Upto 75% off</h6>
+                  </a>
+                </div>
+              </div>
+              <div>
+                <img src="../public/slider/food4.webp" alt="ij" />
+                <div className=" Cereal">
+                  <a>breakest Cereal</a>
+                  <a>
+                    {" "}
+                    <h6>Upto 75% off</h6>
+                  </a>
+                </div>
+              </div>
+              <div>
+                <img src="../public/slider/food5.webp" alt="ij" />
+                <div className=" Cereal">
+                  <a>breakest Cereal</a>
+                  <a>
+                    {" "}
+                    <h6>Upto 75% off</h6>
+                  </a>
+                </div>
+              </div>
+              {/* <div>
+                <img src="../public/slider/food6.webp" alt="ij" />
+                <div className=" Cereal">
+                  <a>breakest Cereal</a>
+                  <a>
+                    {" "}
+                    <h6>Upto 75% off</h6>
+                  </a>
+                </div>
+              </div> */}
+            </div>
+          </div>
+          <div className="sl-n">
+            {" "} <h4>Sports, Healthcare & more</h4>
+            <div className="slider-container">
+              <Slider {...settings}>
+                <div className="sl-p">
+                  <img src="../public/slider/slid1.webp" alt="" />
+                  {/* <a href="#" className="">beat</a> */}
+                </div>
+                <div className="sl-p">
+                  <img src="../public/slider/slid2.webp" alt="" />
+                </div>
+                <div className="sl-p">
+                  <img src="../public/slider/slid3.webp" alt="" />
+                </div>
+                <div className="sl-p">
+                  <img src="../public/slider/slid5.webp" alt="" />
+                </div>
+                <div className="sl-p">
+                  <img src="../public/slider/slid5.webp" alt="" />
+                </div>
+                <div className="sl-p">
+                  <img src="../public/slider/slid1.webp" alt="" />
+                </div>
+                <div className="sl-p">
+                  <img src="../public/slider/slid3.webp" alt="" />
+                </div>
+                <div className="sl-p">
+                  <img src="../public/slider/slid5.webp" alt="" />
                 </div>
               </Slider>
             </div>

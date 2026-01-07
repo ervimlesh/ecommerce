@@ -9,6 +9,7 @@ import AdminSidebar from "../../../components/AdminSidebar.jsx";
 const Products = () => {
   const [name, setName] = useState("");
   const [quantity, setQuantity] = useState(1);
+   const[offer, setOffer] = useState("")
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
   const [visibilty, setVisibility] = useState("");
@@ -22,6 +23,12 @@ const Products = () => {
   const [productDetails, setProductDetails] = useState(null);
   const [category, setCategory] = useState([]);
   const [allProducts, setAllProducts] = useState([]);
+
+
+  const [sizeInput, setSizeInput] = useState(""); 
+       const [sizes, setSizes] = useState([]); 
+         const [colors, setColors] = useState([]); 
+           const [colorInput, setColorInput] = useState(""); 
 
   const getAllCategory = async () => {
     try {
@@ -44,6 +51,7 @@ const Products = () => {
       const { data } = await axios.get(
         `/api/v1/product/get-product?page=${pageNo}`
       );
+      console.log("it is working",data)
       setAllProducts(data.posts);
       setTotalPosts(data.totalPages);
     } catch (error) {
@@ -75,6 +83,10 @@ const Products = () => {
     form.append("description", description);
     form.append("category", categoryId);
     form.append("visibility", visibilty);
+    form.append("offer",offer);
+
+ sizes.forEach((size) => form.append("sizes[]", size));
+    colors.forEach((color) => form.append("colors[]", color));
 
     for (let pic of productPictures) {
       form.append("productPicture", pic);
@@ -83,9 +95,10 @@ const Products = () => {
       form.append("mainImage", main);
     }
 
+
     const { data } = await axios.post("/api/v1/product/create-product", form);
     setShow(false); 
-
+console.log(  "datawace",data);
     if (data?.success) {
       toast.success("Product Created Successfully");
       getAllProducts();
@@ -117,6 +130,24 @@ const Products = () => {
       }
     }
     return options;
+  };
+   const addSize = () => {
+    if (sizeInput.trim() !== "" && !sizes.includes(sizeInput.trim())) {
+      setSizes([...sizes, sizeInput.trim()]);
+      setSizeInput("");
+    }
+  };
+  const removeSize = (size) => {
+    setSizes(sizes.filter((s) => s !== size));
+  };
+   const addColor = () => {
+    if (colorInput.trim() !== "" && !colors.includes(colorInput.trim())) {
+      setColors([...colors, colorInput.trim()]);
+      setColorInput("");
+    }
+  };
+    const removeColor = (color) => {    
+    setColors(colors.filter((c) => c !== color));
   };
 
   const renderAddProductModal = () => {
@@ -153,6 +184,93 @@ const Products = () => {
                     value={price}
                     placeholder="Price"
                     onChange={(e) => setPrice(e.target.value)}
+                  />
+                </div>
+                  {/* SIZES */}
+                <div className="mb-2">
+                  <label className="form-label">Sizes</label>
+                  <div className="d-flex">
+                    <input
+                      type="text"
+                      className="form-control me-2"
+                      value={sizeInput}
+                      placeholder="Enter size (e.g. M)"
+                      onChange={(e) => setSizeInput(e.target.value)}
+                    />
+                    <button className="btn btn-success" onClick={addSize}>
+                      Add
+                    </button>
+                  </div>
+                  <div className="mt-2 d-flex flex-wrap gap-2">
+                    {sizes.map((s, idx) => (
+                      <span
+                        key={idx}
+                        className="badge bg-primary"
+                        style={{ fontSize: "13px" }}
+                      >
+                        {s}{" "}
+                        <button
+                          type="button"
+                          className="btn-close btn-close-white btn-sm ms-2"
+                          onClick={() => removeSize(s)}
+                        ></button>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+
+                    {/* COLORS */}
+                <div className="mb-2">
+                  <label className="form-label">Colors</label>
+                  <div className="d-flex">
+                    <input
+                      type="text"
+                      className="form-control me-2"
+                      value={colorInput}
+                      placeholder="Enter color (e.g. Red)"
+                      onChange={(e) => setColorInput(e.target.value)}
+                    />
+                    <button className="btn btn-success" onClick={addColor}>
+                      Add
+                    </button>
+                  </div>
+                  <div className="mt-2 d-flex flex-wrap gap-2">
+                    {colors.map((c, idx) => (
+                      <span
+                        key={idx}
+                        className="badge bg-warning text-dark"
+                        style={{ fontSize: "13px" }}
+                      >
+                        {c}{" "}
+                        <button
+                          type="button"
+                          className="btn-close btn-sm ms-2"
+                          onClick={() => removeColor(c)}
+                        ></button>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+                
+                <div className="mb-2">
+                  <label className="form-label">	Quantity</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    value={quantity}
+                    placeholder="Quantity"
+                    onChange={(e) => setQuantity(e.target.value)}
+                  />
+                </div>
+                 <div className="mb-2">
+                  <label className="form-label">Offer</label>
+                  <input
+                    type="text"
+                    className="form-control"
+                    value={offer}
+                    placeholder="Offer"
+                    onChange={(e) => setOffer(e.target.value)}
                   />
                 </div>
 
@@ -279,10 +397,11 @@ const Products = () => {
                     <label className="fw-bold">Name</label>
                     <p>{productDetails.name}</p>
                   </div>
-                  <div className="col-md-6">
+                 <div className="col-md-6">
                     <label className="fw-bold">Price</label>
                     <p>{productDetails.price}</p>
-                  </div>
+                  </div> 
+         
                 </div>
                 <div className="row">
                   <div className="col-md-6">
@@ -295,6 +414,9 @@ const Products = () => {
                     <label className="fw-bold">Description</label>
                     <p>{productDetails.description}</p>
                   </div>
+
+  <p>{productDetails.offer}</p>
+
                 </div>
                 <div className="row">
                   <div className="col">
@@ -337,7 +459,11 @@ const Products = () => {
             <th>Price</th>
             <th>Quantity</th>
             <th>Category</th>
+            <th>Offer</th>
+          
             <th>Actions</th>
+            
+            
           </tr>
         </thead>
         <tbody>
@@ -347,7 +473,10 @@ const Products = () => {
               <td>{product.name}</td>
               <td>{product.price}</td>
               <td>{product.quantity}</td>
+              
               <td>{product?.category?.name}</td>
+             
+               
               <td>
                 <button
                   onClick={() => showProductDetailsModal(product)}
@@ -362,7 +491,7 @@ const Products = () => {
                   >
                     Edit
                   </Link>
-                </button>
+              </button>
                 <button
                   className="p-1 btn btn-danger"
                   onClick={() => handleDelete(product._id)}
